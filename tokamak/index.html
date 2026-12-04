@@ -90,6 +90,33 @@ button { font: inherit; color: inherit; }
 .hint { min-height: 20px; margin-top: 10px; font: 400 12.5px/1.6 var(--mono); font-variation-settings: "wdth" 87.5; color: var(--muted); }
 .hint a { color: var(--cool); }
 
+/* try it */
+.bar nav { display: flex; align-items: center; gap: 24px; }
+.trylink { font: 500 14px/1 var(--body); text-decoration: underline; text-decoration-color: var(--line);
+  text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 6px 0; }
+.trylink:hover { text-decoration-color: var(--cool); }
+.get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+.get > div { background: var(--surface); border: 1px solid var(--line); padding: 24px; min-width: 0; }
+.get h2 { margin: 0 0 6px; font: 700 13px/1 var(--display); font-variation-settings: "wdth" 125; letter-spacing: .16em; text-transform: uppercase; }
+.get p { margin: 10px 0 0; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+.dlbtn { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 18px; padding: 14px 20px; background: var(--ink); color: var(--bg);
+  text-decoration: none; font: 600 16px/1 var(--body); }
+.dlbtn span { font: 400 12px/1 var(--mono); font-variation-settings: "wdth" 87.5; opacity: .7; }
+.dlbtn:hover { background: var(--cool); color: #fff; }
+.cmd { display: flex; align-items: stretch; margin-top: 18px; border: 1px solid var(--line); background: var(--bg); }
+.cmd code { flex: 1; min-width: 0; padding: 13px 14px; font: 400 13px/1.5 var(--mono); font-variation-settings: "wdth" 87.5;
+  overflow-x: auto; white-space: nowrap; }
+.cmd button { border: 0; border-left: 1px solid var(--line); background: none; padding: 0 14px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.cmd button:hover { color: var(--ink); }
+.facts { margin-top: 14px; font: 400 12px/1.7 var(--mono); font-variation-settings: "wdth" 87.5; color: var(--faint); overflow-wrap: anywhere; }
+.out { margin: 0; padding: 0; list-style: none; max-width: 80ch; }
+.out li { padding: 14px 0; border-top: 1px solid var(--line); }
+.out li:first-child { border-top: 0; padding-top: 0; }
+.out a { font: 600 13px/1 var(--mono); font-variation-settings: "wdth" 87.5; color: var(--ink); text-underline-offset: 4px; }
+.out b { font-weight: 600; margin-left: 8px; }
+.out p { margin: 6px 0 0; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+@media (max-width: 720px) { .get { grid-template-columns: minmax(0, 1fr); } .get > div { padding: 18px; } }
+
 /* switch */
 .tabs { display: flex; align-items: stretch; gap: 28px; border-bottom: 1px solid var(--line); margin-top: 24px; }
 .tabs > button { background: none; border: 0; padding: 12px 0; margin-bottom: -1px; cursor: pointer;
@@ -265,7 +292,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
 <div class="wrap">
   <header class="bar">
     <a class="brand" href="#" aria-label="Tokamak, all fixes"><svg id="mark" viewBox="0 0 22 30" aria-hidden="true"></svg>TOKAMAK</a>
-    <button class="lucky" type="button" data-lucky>I'm feeling lucky</button>
+    <nav><a class="trylink" href="#try">Try it</a><button class="lucky" type="button" data-lucky>I'm feeling lucky</button></nav>
   </header>
   <main>
     <div id="home"></div>
@@ -541,10 +568,44 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
       : `<div class="ag"><h3>${E(AGENT_NAME[a] || a)}</h3><p class="none">Not reviewed yet</p></div>`).join('')}${hist ? `<div class="hist">${hist}</div>` : ''}</details>`;
   }
 
+  async function tryPage() {
+    if (!homeEl.hidden) homeY = window.scrollY;
+    if (obs) obs.disconnect();
+    document.title = 'Try Tokamak';
+    show('bug'); window.scrollTo(0, 0);
+    let d;
+    try { d = await fetch(BASE + 'download.json', {cache: 'no-cache'}).then(r => r.json()); }
+    catch { bugEl.innerHTML = '<div class="page"><a class="back" href="#">← All fixes</a><h1>Try Tokamak</h1><p class="lede">No build is available right now.</p></div>'; return; }
+    const gb = (d.iso.size / 1e9).toFixed(1);
+    const link = id => byId.has(+id) ? `#${id}` : `https://bugs.kde.org/show_bug.cgi?id=${id}`;
+    bugEl.innerHTML = `<div class="page">
+      <a class="back" href="#">← All fixes</a>
+      <h1>Try Tokamak</h1>
+      <p class="lede">KDE Linux with ${d.fixes_in.toLocaleString('en')} of these fixes built in, as a login session next to Plasma.</p>
+      <div class="get">
+        <div>
+          <h2>Boot it</h2>
+          <p>Live system that starts in Tokamak. Its installer installs KDE Linux with Tokamak included.</p>
+          <a class="dlbtn" href="${E(d.iso.url)}" download>Download ISO <span>${gb} GB</span></a>
+          <div class="facts">KDE Linux ${E(d.image_date)} · built ${E(d.built.slice(0, 10))}<br>sha256 ${E(d.iso.sha256)}</div>
+        </div>
+        <div>
+          <h2>Already on KDE Linux</h2>
+          <p>Adds Tokamak to the session list at login. It follows KDE Linux updates by itself.</p>
+          <div class="cmd"><code>${E(d.install)}</code><button type="button" data-copy="${E(d.install)}">Copy</button></div>
+          <div class="facts">Remove with run0 tokamak-uninstall</div>
+        </div>
+      </div>
+      ${d.left_out.length ? `<section class="sec"><h2>Not in this build</h2><ul class="out">${d.left_out.map(x =>
+        `<li><a href="${link(x.bug)}">#${E(x.bug)}</a><b>${E(x.title)}</b><p>${E(x.why)}</p></li>`).join('')}</ul></section>` : ''}
+    </div>`;
+  }
+
   function route() {
     closeRvf();
     const h = decodeURIComponent(location.hash.slice(1));
     if (/^\d+$/.test(h)) { page(+h); return; }
+    if (h === 'try') { tryPage(); return; }
     document.title = 'Tokamak';
     if (!built) buildHome();
     else if (homeEl.hidden) { show('home'); watch(); }
@@ -561,6 +622,8 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
   }
   document.addEventListener('click', ev => {
     if (ev.target.closest('[data-lucky]')) { lucky(); return; }
+    const cp = ev.target.closest('[data-copy]');
+    if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => { cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy', 1500); }); return; }
     const f = ev.target.closest('[data-f]');
     if (f) { filter = f.dataset.f; document.querySelectorAll('[data-f]').forEach(b => { b.classList.toggle('on', b === f); b.setAttribute('aria-pressed', b === f); }); fill(); return; }
     if (ev.target.closest('#rvf-btn')) {

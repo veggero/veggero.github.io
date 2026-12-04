@@ -1,0 +1,44 @@
+{
+ "version": "202612030254",
+ "image_date": "2026-12-03",
+ "built": "2026-12-03T23:28+00:00",
+ "fixes_in": 1135,
+ "iso": {
+  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612030254.iso",
+  "size": 8642095104,
+  "sha256": "749722faac5a123956fc468a3dfbcf4201c9a89a5a95e7343e45267c5c1fe794"
+ },
+ "install": "curl -fsSL https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/install.sh | sh",
+ "left_out": [
+  {
+   "bug": "459051",
+   "title": "Feature Request - compatibility with passage",
+   "why": "plasma-pass is not built: needs QGpgmeQt6, which KDE Linux does not ship"
+  },
+  {
+   "bug": "478188",
+   "title": "Use Milou.ResultsDelegate for search results",
+   "why": "478188 replaces Kickoff's search delegates and RunnerModel with Milou, which drops 353998's category tooltip (Milou has no menuPath role) and sets keyNavigationWraps to false, against 449783's wrapping, so one side would have to be weakened."
+  },
+  {
+   "bug": "516010",
+   "title": "Applications and places (folders, files) mixed in \"Frequently Used\" option - improve wording in menus",
+   "why": "516010 orders Kickoff's sidebar app category by most used and removes the category Hide action, while the earlier fixes 442981 (time-ordered Recent Applications/Recent Files categories hidden via that action and its settings) and 389973 (a setting to show apps in History) want the opposite, and RootModel only allows one ordering for all its recent groups."
+  },
+  {
+   "bug": "522100",
+   "title": "Include the ability to specify pass file location",
+   "why": "plasma-pass is not built: needs QGpgmeQt6, which KDE Linux does not ship"
+  },
+  {
+   "bug": "524339",
+   "title": "The user created a desktop file for the trash and moved a file or folder to the trash, but the trash desktop icon didn't change to the trash full icon.",
+   "why": "Master deleted desktopnotifier entirely (7d0ba5f593), and this fix only changes that module's trashrc watching, so applying it would mean bringing back a component master removed on purpose."
+  },
+  {
+   "bug": "527528",
+   "title": "Feature Request: Add a context menu option to synchronize calendar events in the Digital Clock widget",
+   "why": "kdepim-addons is not built: needs KMime and other PIM libraries, which KDE Linux does not ship"
+  }
+ ]
+}

@@ -195,6 +195,15 @@ button { font: inherit; color: inherit; }
 .meta { font: 400 11.5px/1.7 var(--mono); font-variation-settings: "wdth" 87.5; color: var(--muted); text-align: right; overflow-wrap: anywhere; }
 .meta span { display: block; }
 .meta .mr { color: var(--hot); }
+.mrb { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 10px; padding: 5px 10px; background: var(--cool-tint); color: var(--cool);
+  font: 600 12px/1.3 var(--mono); font-variation-settings: "wdth" 87.5; cursor: pointer; text-decoration: none; }
+.mrb b { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.mrb:hover { background: var(--cool); color: #fff; }
+.mrb + .mrb { margin-left: 8px; }
+.meta .inm { color: var(--cool); }
+.kick .inm { color: var(--cool); }
+.kick a.mrb { margin-top: 0; color: var(--cool); text-decoration: none; }
+.kick a.mrb:hover { color: #fff; }
 .meta .size { font-size: 14px; } .meta i { font-style: normal; } .meta .pl { color: var(--cool); } .meta .mi { color: var(--hot); }
 .meta .ok { color: var(--cool); }
 .meta .ch { color: var(--hot); }
@@ -375,14 +384,18 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return ALL.filter(x => words.every(w => (x.id + ' ' + x.title + ' ' + x.line + ' ' + x.repos.join(' ')).toLowerCase().includes(w)));
   }
+  /* Fixes already in master are left out of the list, but a search still finds them. */
+  const visible = () => text.trim() ? textMatches() : textMatches().filter(x => !x.master);
   function filtered() {
-    return textMatches().filter(x => tabOk(x) && rvOk(x));
+    return visible().filter(x => tabOk(x) && rvOk(x));
   }
+  const mrName = u => { const m = u.match(/invent\.kde\.org\/(?:.*\/)?([^/]+)\/-\/merge_requests\/(\d+)/); return m ? `${m[1]}!${m[2]}` : u; };
   const kindLabel = x => x.kind === 'wish' ? 'Wish' : x.kind === 'crash' ? 'Crash' : 'Bug';
   const row = x => `<a class="row" href="#${x.id}">
       <div class="id"><b>${x.id}</b><span class="kind ${x.kind}">${kindLabel(x)}</span></div>
-      <div><p class="t">${E(x.title)}</p><p class="l">${E(x.line)}</p></div>
-      <div class="meta"><span class="size"><i class="pl">+${x.add || 0}</i> <i class="mi">−${x.del || 0}</i></span></div></a>`;
+      <div><p class="t">${E(x.title)}</p><p class="l">${E(x.line)}</p>${(x.mr || []).map(u =>
+        `<span class="mrb" data-mr="${E(u)}" role="link" tabindex="0"><b>MR open</b>${E(mrName(u))} ↗</span>`).join('')}</div>
+      <div class="meta"><span class="size"><i class="pl">+${x.add || 0}</i> <i class="mi">−${x.del || 0}</i></span>${x.master ? '<span class="inm">In master</span>' : ''}</div></a>`;
 
   function closeRvf() {
     const m = $('#rvf-menu'), b = $('#rvf-btn');
@@ -446,7 +459,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
     fill();
   }
   function counts() {
-    const base = textMatches();
+    const base = visible();
     const byRv = base.filter(rvOk);
     $('#c-all').textContent = byRv.length;
     $('#c-bug').textContent = byRv.filter(x => !isWish(x)).length;
@@ -562,7 +575,9 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
         <span>${E((b.repos || []).join(', '))}</span>
         ${date ? `<span>${E(date)}</span>` : ''}
         <span class="${rvInfo[0]}">${rvInfo[1]}</span>
-        ${b.status === 'open-mr' ? '<span class="mr">MR open</span>' : ''}
+        ${(b.mrs || []).map(m => `<a href="${E(m.url)}" target="_blank" rel="noopener" class="${m.state === 'opened' ? 'mrb' : ''}">${m.state === 'opened' ? '<b>MR open</b>' : 'Merged '}${E(mrName(m.url))} ↗</a>`).join('')}
+        ${b.status === 'open-mr' && !(b.mrs || []).length ? '<span class="mr">MR open</span>' : ''}
+        ${b.master ? `<span class="inm">In master: ${E(b.master)}</span>` : ''}
       </div>
       <h1>${E(b.title)}</h1>
       <p class="lede">${E(b.line)}</p>
@@ -655,7 +670,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
     requestAnimationFrame(() => window.scrollTo(0, homeY));
   }
   function lucky() {
-    const ok = x => x.review === 'accepted';
+    const ok = x => x.review === 'accepted' && !x.master;
     const onHome = !homeEl.hidden;
     let pool = onHome ? filtered().filter(ok) : [];
     if (!pool.length) pool = ALL.filter(ok);
@@ -664,6 +679,8 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
   }
   document.addEventListener('click', ev => {
     if (ev.target.closest('[data-lucky]')) { lucky(); return; }
+    const mr = ev.target.closest('[data-mr]');
+    if (mr) { ev.preventDefault(); window.open(mr.dataset.mr, '_blank', 'noopener'); return; }
     const cp = ev.target.closest('[data-copy]');
     if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => { cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy', 1500); }); return; }
     const f = ev.target.closest('[data-f]');
@@ -679,7 +696,10 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
     const img = ev.target.closest('.stage img');
     if (img) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${E(img.src)}" alt="">`; z.onclick = () => z.remove(); document.body.append(z); }
   });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeRvf(); document.querySelector('.zoom')?.remove(); } });
+  document.addEventListener('keydown', ev => {
+    const mr = ev.key === 'Enter' && ev.target.closest?.('[data-mr]');
+    if (mr) { ev.preventDefault(); window.open(mr.dataset.mr, '_blank', 'noopener'); return; }
+    if (ev.key === 'Escape') { closeRvf(); document.querySelector('.zoom')?.remove(); } });
   window.addEventListener('hashchange', route);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 

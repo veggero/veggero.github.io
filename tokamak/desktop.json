@@ -1,0 +1,736 @@
+{
+ "wishes": [
+  {
+   "id": 341143,
+   "name": "A wallpaper per virtual desktop",
+   "line": "The Image wallpaper can now show a different picture on each virtual desktop.",
+   "media": [
+    {
+     "file": "m/341143/after-3.mp4",
+     "kind": "after",
+     "caption": "Switching between the three desktops: each one keeps its own wallpaper, with the usual crossfade."
+    },
+    {
+     "file": "m/341143/after-1.png",
+     "kind": "after",
+     "caption": "With the fix the dialog has a \"Use a different wallpaper for each virtual desktop\" checkbox."
+    },
+    {
+     "file": "m/341143/after-2.png",
+     "kind": "after",
+     "caption": "With the option on: desktop 1 Altai, desktop 2 Autumn, desktop 3 Canop\u00e9e."
+    }
+   ]
+  },
+  {
+   "id": 336369,
+   "name": "Restart and Shut Down on the lock screen",
+   "line": "The lock screen now has Restart and Shut Down buttons next to Sleep, Hibernate and Switch User.",
+   "media": [
+    {
+     "file": "m/336369/after-1.png",
+     "kind": "after",
+     "caption": "Same lock with the fix: Restart and Shut Down next to Switch User"
+    },
+    {
+     "file": "m/336369/after-2.png",
+     "kind": "after",
+     "caption": "Greeter test mode (Sleep and Hibernate faked available): all five actions in one row"
+    }
+   ]
+  },
+  {
+   "id": 358990,
+   "name": "Desktop icons anywhere, off the grid",
+   "line": "Desktop icons can now be placed anywhere by turning off the new \"Snap to Grid\" option.",
+   "media": [
+    {
+     "file": "m/358990/after-2.mp4",
+     "kind": "after",
+     "caption": "With the fix: the two drags; the icons stay where they are dropped"
+    },
+    {
+     "file": "m/358990/after-1.png",
+     "kind": "after",
+     "caption": "With the fix and Snap to Grid off, the same drags leave both icons exactly where they were dropped"
+    },
+    {
+     "file": "m/358990/after-3.png",
+     "kind": "after",
+     "caption": "With the fix: the Icons menu has a Snap to Grid toggle (also in the Icons settings page as \"Snap to grid\")"
+    }
+   ]
+  },
+  {
+   "id": 188476,
+   "name": "Logout fades out while apps close",
+   "line": "When you log out, the screen now fades to black while apps close, and only \"Save changes?\" prompts and the logout notification stay visible on top.",
+   "media": [
+    {
+     "file": "m/188476/after-1.mp4",
+     "kind": "after",
+     "caption": "Fixed: the screen fades to black, the prompt and the notification stay on top; Cancel Logout fades the desktop back in, and logging out again fades it out again."
+    },
+    {
+     "file": "m/188476/after-3.png",
+     "kind": "after",
+     "caption": "Fixed, same moment: everything is black except the app's \"Save changes?\" prompt."
+    },
+    {
+     "file": "m/188476/after-2.png",
+     "kind": "after",
+     "caption": "Fixed: prompt and notification over black, both usable."
+    }
+   ]
+  },
+  {
+   "id": 440536,
+   "name": "Play sound on several devices at once",
+   "line": "The Audio settings page has a new Combine Outputs button that creates a playback device which plays on several chosen devices at once.",
+   "media": [
+    {
+     "file": "m/440536/after-1.png",
+     "kind": "after",
+     "caption": "New Combine Outputs\u2026 dialog: tick the devices to play on together."
+    },
+    {
+     "file": "m/440536/after-2.png",
+     "kind": "after",
+     "caption": "The new 'Speakers + Headphones' device in the list, with a Remove button."
+    },
+    {
+     "file": "m/440536/after-3.png",
+     "kind": "after",
+     "caption": "An app's stream sent to the combined device; sound reaches both outputs, each with its own volume."
+    },
+    {
+     "file": "m/440536/after-4.png",
+     "kind": "after",
+     "caption": "The combined device in the volume widget, here set as the default output."
+    }
+   ]
+  },
+  {
+   "id": 427214,
+   "name": "Clipboard history pastes straight into the app",
+   "line": "With a new Clipboard option, picking a text entry from the clipboard history pastes it straight into the window you were typing in.",
+   "media": [
+    {
+     "file": "m/427214/after-1.mp4",
+     "kind": "after",
+     "caption": "Patched, option on: picking the entry inserts it at the cursor"
+    },
+    {
+     "file": "m/427214/after-2.png",
+     "kind": "after",
+     "caption": "Patched: new 'Paste the selected entry into the active window' option (off by default)"
+    }
+   ]
+  },
+  {
+   "id": 266829,
+   "name": "Lock when your phone walks away",
+   "line": "A Bluetooth device's settings page has a new \"Lock screen when disconnected\" switch, so walking away with your phone locks the screen.",
+   "media": [
+    {
+     "file": "m/266829/after-2.mp4",
+     "kind": "after",
+     "caption": "Patched: the phone goes out of range and disconnects, the screen locks two seconds later"
+    },
+    {
+     "file": "m/266829/after-1.png",
+     "kind": "after",
+     "caption": "Patched: new \"Lock screen when disconnected\" switch on the device page, turned on"
+    }
+   ]
+  },
+  {
+   "id": 293906,
+   "name": "Unmount a drive without detaching it",
+   "line": "Disks & Devices now has an Unmount action that unmounts a drive but keeps it attached, so it can be mounted again without replugging it.",
+   "media": [
+    {
+     "file": "m/293906/after-2.mp4",
+     "kind": "after",
+     "caption": "With the fix: Mount, then Unmount; the stick stays listed with Mount and Mount and Open, and mounting it again works."
+    },
+    {
+     "file": "m/293906/after-1.png",
+     "kind": "after",
+     "caption": "With the fix: the expanded item also has Unmount."
+    }
+   ]
+  },
+  {
+   "id": 367666,
+   "name": "One wallpaper for desktop and lock screen",
+   "line": "System Settings > Wallpaper has a new \"Set for lock screen\" switch that applies the chosen wallpaper to the lock screen too.",
+   "media": [
+    {
+     "file": "m/367666/after-1.png",
+     "kind": "after",
+     "caption": "With the fix: a \"Set for lock screen\" switch in the page header, turned on, Altai chosen."
+    },
+    {
+     "file": "m/367666/after-2.png",
+     "kind": "after",
+     "caption": "After Apply, the lock screen shows Altai too."
+    }
+   ]
+  },
+  {
+   "id": 392523,
+   "name": "Run apps on the dedicated GPU",
+   "line": "On computers with a dedicated graphics card, right-clicking an app in Kickoff, Kicker, search results or the Task Manager now offers to run it on that card.",
+   "media": [
+    {
+     "file": "m/392523/after-1.png",
+     "kind": "after",
+     "caption": "Same menu with the change: \"Run Using Dedicated Graphics Card\" at the top"
+    },
+    {
+     "file": "m/392523/after-2.png",
+     "kind": "after",
+     "caption": "Same launcher with the change: \"Run Using Dedicated Graphics Card\""
+    },
+    {
+     "file": "m/392523/after-3.png",
+     "kind": "after",
+     "caption": "Running Dolphin in the Task Manager: \"Open New Window Using Dedicated Graphics Card\" right under \"Open New Window\""
+    },
+    {
+     "file": "m/392523/after-4.png",
+     "kind": "after",
+     "caption": "The test app started from the new Kickoff action gets the discrete GPU's environment from switcheroo (__NV_PRIME_RENDER_OFFLOAD=1, __GLX_VENDOR_LIBRARY_NAME=nvidia)"
+    }
+   ]
+  },
+  {
+   "id": 426840,
+   "name": "Panels reachable over fullscreen windows",
+   "line": "With \"Remain active when windows are fullscreen\" turned on in Screen Edges, pushing the pointer to a panel's screen edge now reveals the panel over a fullscreen window, and its widgets can be clicked.",
+   "media": [
+    {
+     "file": "m/426840/after-1.mp4",
+     "kind": "after",
+     "caption": "Same steps with the patches: the auto-hide panel slides in over the fullscreen window and hides again when the pointer leaves."
+    },
+    {
+     "file": "m/426840/after-2.png",
+     "kind": "after",
+     "caption": "With the patches the always-visible panel hides over the fullscreen window and appears when the pointer is pushed into the edge."
+    },
+    {
+     "file": "m/426840/after-3.png",
+     "kind": "after",
+     "caption": "The revealed panel works over the fullscreen window: clicking the clock opens the calendar."
+    }
+   ]
+  },
+  {
+   "id": 406377,
+   "name": "Extend screens above and below",
+   "line": "The display OSD and the Display Configuration applet now offer \"Extend above\" and \"Extend below\" the built-in screen, next to left and right.",
+   "media": [
+    {
+     "file": "m/406377/after-1.png",
+     "kind": "after",
+     "caption": "Same OSD with the fix: Extend above and Extend below added; the row shrinks to fit the 1280 px screen"
+    },
+    {
+     "file": "m/406377/after-2.png",
+     "kind": "after",
+     "caption": "Applet with the fix: seven buttons, the new ones with crisp small icons"
+    },
+    {
+     "file": "m/406377/after-3.png",
+     "kind": "after",
+     "caption": "After choosing Extend above, the screens are stacked (1280x800 on top of 1920x1080); OSD shows the Extend below label"
+    }
+   ]
+  },
+  {
+   "id": 482614,
+   "name": "Camera indicator for every app",
+   "line": "The camera indicator now also shows cameras used by apps that open them directly, like Chrome, Signal or ffplay.",
+   "media": [
+    {
+     "file": "m/482614/after-1.png",
+     "kind": "after",
+     "caption": "Fixed: the camera indicator appears and lists the webcam opened directly as Active, next to PipeWire's idle cameras"
+    },
+    {
+     "file": "m/482614/after-2.png",
+     "kind": "after",
+     "caption": "Fixed: the camera icon shows up as soon as an app opens the camera, tooltip says a camera is in use"
+    }
+   ]
+  },
+  {
+   "id": 466948,
+   "name": "On-screen keyboard on demand",
+   "line": "Clicking the On-Screen Keyboard icon in the system tray now always shows or hides the keyboard, also when using a mouse and physical keyboard.",
+   "media": [
+    {
+     "file": "m/466948/after-1.mp4",
+     "kind": "after",
+     "caption": "Same steps: the click shows the keyboard, mouse clicks on its keys type into the field, a second click hides it"
+    },
+    {
+     "file": "m/466948/after-2.png",
+     "kind": "after",
+     "caption": "Result of the click after: the on-screen keyboard is shown"
+    }
+   ]
+  },
+  {
+   "id": 452500,
+   "name": "Do not disturb for one app",
+   "line": "Each notification has a Do not disturb button that silences just its app for 1 hour, 4 hours, until this evening or tomorrow morning.",
+   "media": [
+    {
+     "file": "m/452500/after-3.mp4",
+     "kind": "after",
+     "caption": "Muting Thunderbird from its popup: the popup goes away, the next Thunderbird notification doesn't pop up, a Konsole one still does"
+    },
+    {
+     "file": "m/452500/after-1.png",
+     "kind": "after",
+     "caption": "After: the new Do not disturb button on the popup opens the duration menu"
+    },
+    {
+     "file": "m/452500/after-2.png",
+     "kind": "after",
+     "caption": "After: Thunderbird muted for 1 hour: its new notifications only went to the history, the group's button is checked and its tooltip shows when it ends"
+    },
+    {
+     "file": "m/452500/after-4.png",
+     "kind": "after",
+     "caption": "After unmuting, the notifications held back during the mute stay in the history and don't pop up"
+    }
+   ]
+  },
+  {
+   "id": 412471,
+   "name": "Scheduled Do not disturb",
+   "line": "Do Not Disturb mode can now turn on by itself every day between two times you choose in the Notifications settings.",
+   "media": [
+    {
+     "file": "m/412471/after-1.png",
+     "kind": "after",
+     "caption": "New 'Every day on a schedule' option with From/To times"
+    },
+    {
+     "file": "m/412471/after-2.png",
+     "kind": "after",
+     "caption": "Patched at 19:25 with a 19:25-07:00 schedule: Do Not Disturb turned on by itself, ending tomorrow at 7:00"
+    }
+   ]
+  },
+  {
+   "id": 489512,
+   "name": "Many notes in one Sticky Note",
+   "line": "One Sticky Note widget, on the desktop or behind a panel icon, can now hold several notes and flip between them.",
+   "media": [
+    {
+     "file": "m/489512/after-3.mp4",
+     "kind": "after",
+     "caption": "Panel popup: next/previous wrap around, Add Note inserts a new note, then moving back and forth between them."
+    },
+    {
+     "file": "m/489512/after-1.png",
+     "kind": "after",
+     "caption": "Desktop Sticky Note with the fix: a second note added from the new + button, arrows and 2/2 to move between them."
+    },
+    {
+     "file": "m/489512/after-2.png",
+     "kind": "after",
+     "caption": "Panel Sticky Note popup with the fix holding three notes (3/3)."
+    }
+   ]
+  },
+  {
+   "id": 504368,
+   "name": "Markdown in sticky notes",
+   "line": "Sticky notes now turn Markdown you type (headings, lists, bold, italic, strikethrough and code) into formatted text.",
+   "media": [
+    {
+     "file": "m/504368/after-2.mp4",
+     "kind": "after",
+     "caption": "After: typing the same note, formatting appears as each mark is closed"
+    },
+    {
+     "file": "m/504368/after-1.png",
+     "kind": "after",
+     "caption": "After: the same keystrokes give a heading, bullet and numbered lists, bold, italic, strikethrough and monospace code"
+    }
+   ]
+  },
+  {
+   "id": 343688,
+   "name": "Missed notifications on the lock screen",
+   "line": "The lock screen can now show how many notifications each app sent while the screen was locked.",
+   "media": [
+    {
+     "file": "m/343688/after-1.png",
+     "kind": "after",
+     "caption": "With the option on: the same notifications are summarised per app under the unlocking prompt, without their content."
+    },
+    {
+     "file": "m/343688/after-2.png",
+     "kind": "after",
+     "caption": "New opt-in checkbox \"Notifications: Show how many arrived while locked\" (off by default)."
+    }
+   ]
+  },
+  {
+   "id": 411698,
+   "name": "A PIN just for the lock screen",
+   "line": "You can now set a short PIN in System Settings that unlocks the lock screen, while your account password keeps working everywhere.",
+   "media": [
+    {
+     "file": "m/411698/after-2.mp4",
+     "kind": "after",
+     "caption": "With the PIN 1234 set, typing it unlocks the screen"
+    },
+    {
+     "file": "m/411698/after-4.mp4",
+     "kind": "after",
+     "caption": "Five wrong tries, then the correct PIN is refused and only the password unlocks"
+    },
+    {
+     "file": "m/411698/after-1.png",
+     "kind": "after",
+     "caption": "New \"Unlock PIN\" row with a Set PIN\u2026 button and a help tooltip"
+    },
+    {
+     "file": "m/411698/after-3.png",
+     "kind": "after",
+     "caption": "The Set Unlock PIN dialog: OK stays disabled until both fields match"
+    }
+   ]
+  },
+  {
+   "id": 329089,
+   "name": "No auto-lock on trusted networks",
+   "line": "The Screen Locking page can list networks, like your home Wi-Fi, on which the screen isn't locked automatically.",
+   "media": [
+    {
+     "file": "m/329089/after-1.png",
+     "kind": "after",
+     "caption": "Patched: \"Except when connected to:\" with HomeWiFi trusted and an Add Network\u2026 button."
+    },
+    {
+     "file": "m/329089/after-2.png",
+     "kind": "after",
+     "caption": "Patched: on trusted HomeWiFi still unlocked after 80 s idle; after switching to CafeWiFi it locks after 1 minute."
+    }
+   ]
+  },
+  {
+   "id": 469810,
+   "name": "Fingerprint unlock without waking first",
+   "line": "The fingerprint reader now unlocks the screen right away, without having to move the mouse or press a key first.",
+   "media": [
+    {
+     "file": "m/469810/after-1.mp4",
+     "kind": "after",
+     "caption": "After: same steps. The reader is armed from the start, re-armed after its 15 s timeout, and the finger at 0:22 unlocks."
+    },
+    {
+     "file": "m/469810/after-2.png",
+     "kind": "after",
+     "caption": "After: same steps, the finger unlocks to the desktop."
+    }
+   ]
+  },
+  {
+   "id": 46923,
+   "name": "Save session from the logout screen",
+   "line": "With \"Restore manually saved session\" enabled, the logout screen now has a Save Session button, so you can choose to save your open apps right before you log out.",
+   "media": [
+    {
+     "file": "m/46923/after-1.png",
+     "kind": "after",
+     "caption": "Patched: Save Session button next to Log Out"
+    },
+    {
+     "file": "m/46923/after-2.png",
+     "kind": "after",
+     "caption": "After clicking it: \"Session Saved\"; ksmserverrc gets [Session: saved by user] and the fallback state lists konsole and dolphin"
+    },
+    {
+     "file": "m/46923/after-3.png",
+     "kind": "after",
+     "caption": "Log Out pressed on the same screen, new session: the restore helper brings back konsole and dolphin"
+    },
+    {
+     "file": "m/46923/after-4.png",
+     "kind": "after",
+     "caption": "Log Out-only countdown screen: the button is there too, the Right key moves to it and stops the countdown, Space saves"
+    }
+   ]
+  },
+  {
+   "id": 393956,
+   "name": "Custom clock format",
+   "line": "The Digital Clock can now show the time in any custom format, such as 12-hour time without AM/PM or the date and time on one line.",
+   "media": [
+    {
+     "file": "m/393956/after-1.png",
+     "kind": "after",
+     "caption": "With the MR: Clock format \"Custom\" with the reporter's format ddd dd. MMM h:mm and a live preview"
+    },
+    {
+     "file": "m/393956/after-2.png",
+     "kind": "after",
+     "caption": "With the MR: the panel clock shows Thu 26. Nov 8:03 (12-hour, no AM/PM)"
+    }
+   ]
+  },
+  {
+   "id": 440096,
+   "name": "Big stacked clock in vertical panels",
+   "line": "In a thin vertical panel the clock now shows hours and minutes stacked in large digits instead of a tiny one-line time.",
+   "media": [
+    {
+     "file": "m/440096/after-1.png",
+     "kind": "after",
+     "caption": "Same panel: 12 / 40 / AM stacked in large digits"
+    },
+    {
+     "file": "m/440096/after-2.png",
+     "kind": "after",
+     "caption": "Same panel: 00 / 40 stacked, as Nate proposed in comment 15"
+    }
+   ]
+  },
+  {
+   "id": 393781,
+   "name": "One wallpaper across all screens",
+   "line": "The Image wallpaper has a new \"Span across all screens\" option that stretches one image over all monitors, each showing its own part.",
+   "media": [
+    {
+     "file": "m/393781/after-1.png",
+     "kind": "after",
+     "caption": "With \"Span across all screens\" on: one image over both screens, LEFT/RIGHT at the far edges, circle and line continue across the seam"
+    },
+    {
+     "file": "m/393781/after-2.png",
+     "kind": "after",
+     "caption": "New \"Span across all screens\" checkbox under Positioning (Image wallpaper, more than one screen)"
+    },
+    {
+     "file": "m/393781/after-3.png",
+     "kind": "after",
+     "caption": "The lock screen uses the same wallpaper code and spans too when the option is set for it"
+    }
+   ]
+  },
+  {
+   "id": 337167,
+   "name": "Rich file previews in desktop tooltips",
+   "line": "Desktop and Folder View tooltips now show a large preview of the file with its type, size, modification time and details like image dimensions, page count or duration.",
+   "media": [
+    {
+     "file": "m/337167/after-1.png",
+     "kind": "after",
+     "caption": "Photo: large preview with type, size, modified time and dimensions"
+    },
+    {
+     "file": "m/337167/after-2.png",
+     "kind": "after",
+     "caption": "PDF: readable first-page preview and page count"
+    },
+    {
+     "file": "m/337167/after-3.png",
+     "kind": "after",
+     "caption": "Folder: large icon, item count and modified time"
+    }
+   ]
+  },
+  {
+   "id": 430983,
+   "name": "Desktop stacks",
+   "line": "The desktop can now group files of the same type into stacks, and clicking a stack shows its files in a popup.",
+   "media": [
+    {
+     "file": "m/430983/after-1.png",
+     "kind": "after",
+     "caption": "After, with Stack Files by Type on: one stack per kind of file, folders unchanged"
+    },
+    {
+     "file": "m/430983/after-2.png",
+     "kind": "after",
+     "caption": "After: the new Stack Files by Type option in the Icons menu (also on the Icons settings page)"
+    },
+    {
+     "file": "m/430983/after-3.png",
+     "kind": "after",
+     "caption": "Clicking the Images stack shows its files in a popup"
+    }
+   ]
+  },
+  {
+   "id": 444281,
+   "name": "Meta shows task manager shortcut numbers",
+   "line": "Holding Meta now shows a number on each of the first nine task manager entries, so you can see which Meta+number opens which app.",
+   "media": [
+    {
+     "file": "m/444281/after-1.png",
+     "kind": "after",
+     "caption": "Holding Meta with the fix: entries 1\u20135 show the number of their Meta+number shortcut."
+    }
+   ]
+  },
+  {
+   "id": 475219,
+   "name": "Weather follows your location",
+   "line": "The Weather widget can now detect your location automatically and show the weather wherever you are.",
+   "media": [
+    {
+     "file": "m/475219/after-1.png",
+     "kind": "after",
+     "caption": "After: with the new option on, it shows the weather for the current location (fake location service reporting Rome)"
+    },
+    {
+     "file": "m/475219/after-2.png",
+     "kind": "after",
+     "caption": "After: \"Detect my location automatically\" checkbox; the search is disabled while it is on"
+    },
+    {
+     "file": "m/475219/after-3.png",
+     "kind": "after",
+     "caption": "After: the location service reports a move to Oslo and the widget follows it by itself"
+    },
+    {
+     "file": "m/475219/after-4.png",
+     "kind": "after",
+     "caption": "After: when no location service is available, the widget explains it and offers to set a location"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": 424485,
+   "line": "Native Wayland GTK apps now show their menus in the Global Menu widget and the title bar menu button, like they already did under XWayland."
+  },
+  {
+   "id": 500968,
+   "line": "After unplugging the current audio device, the Audio Volume widget no longer ends up with two devices selected or a device that can't be picked."
+  },
+  {
+   "id": 447603,
+   "line": "On a crowded panel, Task Manager icons keep their full size and the tasks scroll, with the active or alerting task always brought into view, instead of shrinking to tiny slivers."
+  },
+  {
+   "id": 375943,
+   "line": "With task grouping off, only the browser window that is playing sound shows the audio indicator and volume controls, not every window of the browser."
+  },
+  {
+   "id": 336285,
+   "line": "With focus follows mouse, the activity switcher, widget explorer, panel settings and widget popups no longer close when the pointer passes over another window."
+  },
+  {
+   "id": 493376,
+   "line": "Dragging a selection rectangle over many desktop icons is smooth again instead of dropping to a few dozen frames per second."
+  },
+  {
+   "id": 490952,
+   "line": "Copying a large image together with its file name (as Gwenview does) no longer freezes Plasma while the image is transferred, when the clipboard isn't set to save images."
+  },
+  {
+   "id": 389441,
+   "line": "When the activity database is damaged, Plasma now restores it from its backup at login instead of failing to save favourites and recent files."
+  },
+  {
+   "id": 498824,
+   "line": "Tray icons of Java apps like MinimServer and JDownloader respond to clicks again and open their context menus."
+  },
+  {
+   "id": 475142,
+   "line": "Locking the screen twice in quick succession no longer leaves the lock screen wallpaper unblurred."
+  },
+  {
+   "id": 490666,
+   "line": "Clicking the tray icon of GTK3, Electron and other legacy apps no longer pops up a \"Remote Control\" permission dialog; the click just reaches the app."
+  },
+  {
+   "id": 481595,
+   "line": "With the Blur effect off, Plasma popups, Application Menu submenus and tooltips are now opaque instead of showing the desktop through them."
+  },
+  {
+   "id": 410637,
+   "line": "When an app only records what the speakers play, the tray now shows a record icon saying it is recording the audio output, not that it uses the microphone."
+  },
+  {
+   "id": 323151,
+   "line": "Disks set to mount on login are now mounted before Plasma and autostarted apps start, so wallpapers and files on them are there at login."
+  },
+  {
+   "id": 467098,
+   "line": "Encrypted drives whose password is saved in the wallet now unlock right away, without a password dialog to confirm."
+  },
+  {
+   "id": 405454,
+   "line": "The Pager in a horizontal panel now grows wide enough to show full desktop names instead of cutting them to \"...\"."
+  },
+  {
+   "id": 498894,
+   "line": "Drag-selecting text in GTK apps, Chromium or Steam now adds one clipboard history entry instead of one per mouse movement."
+  },
+  {
+   "id": 389649,
+   "line": "Tasks you sort by hand in the Task Manager now keep their order after plasmashell restarts and when the apps are opened again."
+  },
+  {
+   "id": 441555,
+   "line": "The Audio Volume widget on the desktop no longer records every audio device while windows cover it."
+  },
+  {
+   "id": 506578,
+   "line": "Favorites in Kickoff and Kicker no longer disappear at login when some favorited apps have been uninstalled."
+  },
+  {
+   "id": 511276,
+   "line": "The microphone mute key now unmutes a microphone that was muted from the Audio Volume popup, and the OSD no longer says a muted microphone is on."
+  },
+  {
+   "id": 507273,
+   "line": "The Weather widget now loads the forecast by itself shortly after the network comes up at login or after waking, instead of staying on \"Unable to load weather forecast\"."
+  },
+  {
+   "id": 478240,
+   "line": "The first and last widgets on a panel now sit closer to the screen edges, as in Plasma 5, and text widgets keep their room."
+  },
+  {
+   "id": 470026,
+   "line": "kactivitymanagerd no longer keeps a CPU core busy while many files are added to the recent files list one after another."
+  },
+  {
+   "id": 492334,
+   "line": "Deleting a calendar shown in the clock's PIM events no longer freezes Plasma and fills memory until it is killed."
+  },
+  {
+   "id": 469753,
+   "line": "Cutting and pasting thousands of files no longer makes Plasma use lots of CPU and memory or freeze the panel."
+  },
+  {
+   "id": 510647,
+   "line": "When many notifications arrive at once, the ones that don't fit wait their turn instead of appearing alone at the top of the screen."
+  },
+  {
+   "id": 483481,
+   "line": "An app that floods Plasma with notifications no longer freezes the shell: each app can show at most 50 new notifications every 10 seconds."
+  },
+  {
+   "id": 511576,
+   "line": "Sound and microphones muted with the mute keys now stay muted when a dock, monitor, headset or other audio device is connected."
+  },
+  {
+   "id": 487390,
+   "line": "A window that changes its icon many times per second no longer makes Plasma slow, eat memory and finally crash."
+  }
+ ]
+}

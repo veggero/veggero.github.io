@@ -643,8 +643,6 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
         ${w.media.length ? `<div class="stage">${one(w.media[0])}</div>` : '<div></div>'}
       </li>`).join('')}</ol></section>
       <section class="sec"><h2>Fixed in Tokamak</h2><ul class="bl">${p.bugs.map(x => `<li><a href="#${x.id}">#${x.id}</a><span>${E(x.line)}</span></li>`).join('')}</ul></section>
-      ${d.left_out.length ? `<section class="sec"><h2>Not in this build</h2><ul class="out">${d.left_out.map(x =>
-        `<li><a href="${link(x.bug)}">#${E(x.bug)}</a><b>${E(x.title)}</b><p>${E(x.why)}</p></li>`).join('')}</ul></section>` : ''}
     </div>`;
     /* Videos load and play only while on screen. */
     if (vobs) vobs.disconnect();

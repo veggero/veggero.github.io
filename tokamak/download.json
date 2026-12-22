@@ -1,29 +1,59 @@
 {
- "version": "202612030254",
- "image_date": "2026-12-03",
- "built": "2026-12-05T11:58+00:00",
- "fixes_in": 1135,
+ "version": "202612210254",
+ "image_date": "2026-12-21",
+ "built": "2026-12-22T12:51+00:00",
+ "fixes_in": 1179,
  "iso": {
-  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612030254.iso",
-  "size": 8642086912,
-  "sha256": "b5fb0ad45ba662306ffad8ac18801e82a96410c4979d380912f79c2ab6115bfe"
+  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612210254.iso",
+  "size": 8343181312,
+  "sha256": "c27e2cf445737b4cb213dd101053207642b1e21b4f3b9149140d6ca4214b93e4"
  },
  "install": "curl -fsSL https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/install.sh | sh",
  "left_out": [
+  {
+   "bug": "458095",
+   "title": "Option for manual inhibition to expire after a time, like DND mode",
+   "why": "Master moved the four conflicting files to plasma-workspace (components/inhibition), so the fix's C++ half (timed inhibition end, inhibit(reason, until), manuallyInhibitedUntil) can't be kept in powerdevil without undoing master's move, or dropped without breaking the fix's QML; it needs porting to plasma-workspace."
+  },
   {
    "bug": "459051",
    "title": "Feature Request - compatibility with passage",
    "why": "plasma-pass is not built: needs QGpgmeQt6, which KDE Linux does not ship"
   },
   {
+   "bug": "464328",
+   "title": "PIM events plugin shows events twice after dissociation from the event series",
+   "why": "kdepim-addons is not built: needs KMime and other PIM libraries, which KDE Linux does not ship"
+  },
+  {
+   "bug": "474862",
+   "title": "Reduce size of wallpapers by using compressed AVIF as the file format",
+   "why": "Master now ships the wallpapers as lossless JPEG XL and plans lossy conversion at build time, while the fix replaces the same images with lossy AVIF files in the repo, so keeping both installs every wallpaper twice and keeping only the fix deletes master's JXL files."
+  },
+  {
    "bug": "478188",
    "title": "Use Milou.ResultsDelegate for search results",
-   "why": "478188 replaces Kickoff's search delegates and RunnerModel with Milou, which drops 353998's category tooltip (Milou has no menuPath role) and sets keyNavigationWraps to false, against 449783's wrapping, so one side would have to be weakened."
+   "why": "Bug 478188 replaces Kickoff's search delegate and runnerModel with Milou's ResultsView, which has no menuPath data, so the 'Category: \u2026' tooltip from bug 353998 can't be kept without dropping that earlier fix."
+  },
+  {
+   "bug": "502912",
+   "title": "Hide \"block sleep and screen locking after inactivity\" UI section when both sleep and screen locking are disabled",
+   "why": "Master moved InhibitionControl from powerdevil to plasma-workspace and deleted these files, so the fix's C++ changes have to be ported to plasma-workspace; resolving here would either drop them or bring back code master removed."
+  },
+  {
+   "bug": "513546",
+   "title": "Global action/keyboard shortcut for toggling sleep & screen locking inhibition",
+   "why": "Master deleted applets/batterymonitor/plugin and moved InhibitMonitor to plasma-workspace (components/inhibition), so the fix's code has nowhere to go in powerdevil and must be applied to plasma-workspace instead."
   },
   {
    "bug": "516010",
    "title": "Applications and places (folders, files) mixed in \"Frequently Used\" option - improve wording in menus",
-   "why": "516010 orders Kickoff's sidebar app category by most used and removes the category Hide action, while the earlier fixes 442981 (time-ordered Recent Applications/Recent Files categories hidden via that action and its settings) and 389973 (a setting to show apps in History) want the opposite, and RootModel only allows one ordering for all its recent groups."
+   "why": "516010 replaces the hideable Recent Applications and Recent Files sidebar categories from 442981 with an always-shown, most-used-first Often Used Applications category, and always removes apps from History and Frequently Used, which overrides 389973's default-on checkbox."
+  },
+  {
+   "bug": "519454",
+   "title": "Application Launcher (Kickoff) text label is huge on a thick horizontal panel, and not standardized in size with any other panel widgets' labels",
+   "why": "Master moved the Kickoff/Kicker panel button and its label into plasma-workspace's shared applets/kicker/qml/CompactRepresentation.qml, so this fix's one-line font-size change has nothing to apply to in plasma-desktop and has to be retargeted to plasma-workspace."
   },
   {
    "bug": "522100",
@@ -33,12 +63,27 @@
   {
    "bug": "524339",
    "title": "The user created a desktop file for the trash and moved a file or folder to the trash, but the trash desktop icon didn't change to the trash full icon.",
-   "why": "Master deleted desktopnotifier entirely (7d0ba5f593), and this fix only changes that module's trashrc watching, so applying it would mean bringing back a component master removed on purpose."
+   "why": "Master deliberately deleted the desktopnotifier kded module this fix patches, so keeping the fix would mean restoring code master removed; the fix has to be redone elsewhere (e.g. plasma-desktop's folderview)."
+  },
+  {
+   "bug": "526358",
+   "title": "Duplicate screenlocker block warnings",
+   "why": "Master moved InhibitionControl out of powerdevil into plasma-workspace (b7a9c6cc9), so this fix's C++ half has no target here, and applying only its QML half would require a `reasons` property that plasma-workspace lacks, which would break the inhibition list; the fix must be ported to plasma-workspace."
+  },
+  {
+   "bug": "526663",
+   "title": "Battery widget freezes plasmashell at 100% CPU when an app leaks many power inhibitions",
+   "why": "Master deleted applets/batterymonitor/plugin/inhibitioncontrol.cpp/.h (commit b7a9c6cc9 moved inhibition management to plasma-workspace), so this fix has no code left to apply to in powerdevil and must be ported to plasma-workspace instead."
   },
   {
    "bug": "527528",
    "title": "Feature Request: Add a context menu option to synchronize calendar events in the Digital Clock widget",
    "why": "kdepim-addons is not built: needs KMime and other PIM libraries, which KDE Linux does not ship"
+  },
+  {
+   "bug": "529862",
+   "title": "[Battery Widget] Split \"Manually Block Sleep and Screen Locking\" permitting to block sleeping without blocking screen locking",
+   "why": "Master moved the inhibition code from powerdevil's batterymonitor plugin to plasma-workspace, so this fix's C++ half has nowhere to go in powerdevil, and applying only its QML would ship a checkbox that does nothing."
   }
  ]
 }

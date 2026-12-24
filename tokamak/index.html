@@ -347,6 +347,8 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
   let ALL = [], byId = new Map(), filter = 'all', rvFilter = 'all', text = '', shown = 0, list = [], obs = null, homeY = 0, built = false;
   const cache = new Map();
   const isWish = x => x.kind === 'wish';
+  const isOurs = x => x.id > 9000000;   // fixed, but not reported on bugs.kde.org
+  const num = x => isOurs(x) ? 'T' + (x.id - 9000000) : x.id;
   const homeEl = $('#home'), bugEl = $('#bug');
 
   /* Plasma cross-section: nested magnetic flux surfaces (Miller shape), hot core to cool edge. */
@@ -376,13 +378,13 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
   const ST = {'accepted': ['ok', 'Accepted'], 'to-review': ['ch', 'Needs changes'], 'reject': ['rj', 'Rejected'], 'rereview': ['rr', 'Needs re-review'], 'none': ['tr', 'Not reviewed']};
   const RV_LIST = [['all', 'all', 'All statuses'], ['accepted', 'ok', 'Accepted'], ['to-review', 'ch', 'Needs changes'], ['reject', 'rj', 'Rejected'], ['rereview', 'rr', 'Needs re-review'], ['none', 'tr', 'Not reviewed']];
   const rvKey = x => ST[x.review] ? x.review : 'none';
-  const tabOk = x => (filter === 'all' || (filter === 'wish') === isWish(x));
+  const tabOk = x => (filter === 'all' || filter === (isOurs(x) ? 'ours' : isWish(x) ? 'wish' : 'bug'));
   const rvOk = x => (rvFilter === 'all' || rvKey(x) === rvFilter);
   function textMatches() {
     const q = text.trim().replace(/^#/, '');
-    if (/^\d+$/.test(q)) return ALL.filter(x => String(x.id).startsWith(q));
+    if (/^\d+$/.test(q)) return ALL.filter(x => !isOurs(x) && String(x.id).startsWith(q));
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return ALL.filter(x => words.every(w => (x.id + ' ' + x.title + ' ' + x.line + ' ' + x.repos.join(' ')).toLowerCase().includes(w)));
+    return ALL.filter(x => words.every(w => (num(x) + ' ' + x.title + ' ' + x.line + ' ' + x.repos.join(' ')).toLowerCase().includes(w)));
   }
   /* Fixes already in master are left out of the list, but a search still finds them. */
   const visible = () => text.trim() ? textMatches() : textMatches().filter(x => !x.master);
@@ -392,7 +394,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
   const mrName = u => { const m = u.match(/invent\.kde\.org\/(?:.*\/)?([^/]+)\/-\/merge_requests\/(\d+)/); return m ? `${m[1]}!${m[2]}` : u; };
   const kindLabel = x => x.kind === 'wish' ? 'Wish' : x.kind === 'crash' ? 'Crash' : 'Bug';
   const row = x => `<a class="row" href="#${x.id}">
-      <div class="id"><b>${x.id}</b><span class="kind ${x.kind}">${kindLabel(x)}</span></div>
+      <div class="id"><b>${num(x)}</b><span class="kind ${x.kind}">${kindLabel(x)}</span></div>
       <div><p class="t">${E(x.title)}</p><p class="l">${E(x.line)}</p>${(x.mr || []).map(u =>
         `<span class="mrb" data-mr="${E(u)}" role="link" tabindex="0"><b>MR open</b>${E(mrName(u))} ↗</span>`).join('')}</div>
       <div class="meta"><span class="size"><i class="pl">+${x.add || 0}</i> <i class="mi">−${x.del || 0}</i></span>${x.master ? '<span class="inm">In master</span>' : ''}</div></a>`;
@@ -434,7 +436,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
         </div>
         <svg class="flux" id="flux" aria-hidden="true"></svg>
       </section>
-      <nav class="tabs" aria-label="Show">${[['all', 'All'], ['bug', 'Bugs'], ['wish', 'Wishes']].map(([k, l]) =>
+      <nav class="tabs" aria-label="Show">${[['all', 'All'], ['bug', 'Bugs'], ['wish', 'Wishes'], ...(ALL.some(isOurs) ? [['ours', 'Not reported']] : [])].map(([k, l]) =>
         `<button type="button" data-f="${k}" class="${k === filter ? 'on' : ''}" aria-pressed="${k === filter}">${l} <span id="c-${k}"></span></button>`).join('')}
         <div class="rvf" id="rvf">
           <button type="button" class="rvf-btn" id="rvf-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Filter by review status" title="Filter by review status">
@@ -462,8 +464,9 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
     const base = visible();
     const byRv = base.filter(rvOk);
     $('#c-all').textContent = byRv.length;
-    $('#c-bug').textContent = byRv.filter(x => !isWish(x)).length;
-    $('#c-wish').textContent = byRv.filter(isWish).length;
+    $('#c-bug').textContent = byRv.filter(x => !isWish(x) && !isOurs(x)).length;
+    if ($('#c-ours')) $('#c-ours').textContent = byRv.filter(isOurs).length;
+    $('#c-wish').textContent = byRv.filter(x => isWish(x) && !isOurs(x)).length;
     const byTab = base.filter(tabOk);
     $('#rc-all').textContent = byTab.length;
     for (const k of ['accepted', 'to-review', 'reject', 'rereview', 'none'])
@@ -571,7 +574,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--m
     bugEl.innerHTML = `<article class="page">
       <a class="back" href="#">← All fixes</a>
       <div class="kick">
-        <a href="https://bugs.kde.org/show_bug.cgi?id=${b.id}" target="_blank" rel="noopener">${isWish(b) ? 'Wish' : 'Bug'} ${b.id} ↗</a>
+        ${isOurs(b) ? `<span>${num(b)}, not reported on bugs.kde.org</span>` : `<a href="https://bugs.kde.org/show_bug.cgi?id=${b.id}" target="_blank" rel="noopener">${isWish(b) ? 'Wish' : 'Bug'} ${b.id} ↗</a>`}
         <span>${E((b.repos || []).join(', '))}</span>
         ${date ? `<span>${E(date)}</span>` : ''}
         <span class="${rvInfo[0]}">${rvInfo[1]}</span>

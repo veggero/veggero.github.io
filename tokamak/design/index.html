@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+<script>
+  // the scheme picked with the switch; without one, the browser's
+  try { const t = localStorage.getItem("tokamak-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
 <style>
 /* The design page of Tokamak, in the style of ../index.html (same colors, type and bar). Its media are made by
    ~/kde/plasma-mockups/tools/design.py. */
@@ -32,11 +36,16 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #95a0b2; --faint: #6b7587;
     --line: #232a37; --hot: #ff6f9c; --cool: #6ea6ff; --hot-tint: #35141f; --cool-tint: #12233f;
     --hover: #161c28; --shade: rgba(0, 0, 0, .9); color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #95a0b2; --faint: #6b7587;
+  --line: #232a37; --hot: #ff6f9c; --cool: #6ea6ff; --hot-tint: #35141f; --cool-tint: #12233f;
+  --hover: #161c28; --shade: rgba(0, 0, 0, .9); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -67,6 +76,13 @@ button { font: inherit; color: inherit; }
 
 h1, h2, h3, h4, p { margin: 0; }
 h1 { margin-top: 40px; font: 760 clamp(34px, 5.4vw, 66px)/1 var(--display); font-variation-settings: "wdth" 118; letter-spacing: -.02em; }
+
+/* the light and dark switch */
+.theme { display: flex; margin-left: auto; border: 1px solid var(--ink); }
+.theme button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; padding: 9px 13px; cursor: pointer; font: 600 14px/1 var(--body); color: var(--ink); }
+.theme button:hover { background: var(--hover); }
+.theme button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.theme svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the three subsections */
 .tabs { position: sticky; top: 0; z-index: 2; display: flex; gap: 28px; margin-top: 28px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -121,6 +137,7 @@ tr:first-child > * { padding-top: 0; border-top: 0; }
 
 @media (max-width: 760px) {
   .bar { gap: 14px 28px; padding-block: 16px; }
+  .secs { order: 1; width: 100%; }
   h1 { margin-top: 20px; }
   .tabs { gap: 22px; margin-top: 18px; }
   section { padding-top: 40px; }
@@ -140,6 +157,10 @@ tr:first-child > * { padding-top: 0; border-top: 0; }
   <header class="bar">
     <a class="brand" href="../" aria-label="Tokamak, all fixes"><svg viewBox="0 0 22 30" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M18.9 15.0L18.6 12.2L17.6 9.6L16.1 7.2L14.2 5.0L12.1 3.3L10.1 2.0L8.1 1.2L6.4 0.9L5.0 1.2L3.8 2.0L3.0 3.3L2.3 5.0L1.8 7.2L1.5 9.6L1.4 12.2L1.3 15.0L1.4 17.8L1.5 20.4L1.8 22.8L2.3 25.0L3.0 26.7L3.8 28.0L5.0 28.8L6.4 29.1L8.1 28.8L10.1 28.0L12.1 26.7L14.2 25.0L16.1 22.8L17.6 20.4L18.6 17.8Z" style="stroke: color-mix(in oklab, var(--hot) 0%, var(--cool))"/><path d="M16.8 15.0L16.6 13.3L16.1 11.7L15.4 10.2L14.5 8.8L13.4 7.8L12.2 7.0L11.0 6.5L9.8 6.3L8.7 6.5L7.8 7.0L6.9 7.8L6.2 8.8L5.7 10.2L5.3 11.7L5.1 13.3L5.0 15.0L5.1 16.7L5.3 18.3L5.7 19.8L6.2 21.2L6.9 22.2L7.8 23.0L8.7 23.5L9.8 23.7L11.0 23.5L12.2 23.0L13.4 22.2L14.5 21.2L15.4 19.8L16.1 18.3L16.6 16.7Z" style="stroke: color-mix(in oklab, var(--hot) 50%, var(--cool))"/><path d="M14.3 15.0L14.2 14.2L14.1 13.5L13.8 12.8L13.4 12.2L12.9 11.7L12.4 11.3L11.8 11.1L11.2 11.0L10.7 11.1L10.1 11.3L9.6 11.7L9.2 12.2L8.9 12.8L8.6 13.5L8.5 14.2L8.4 15.0L8.5 15.8L8.6 16.5L8.9 17.2L9.2 17.8L9.6 18.3L10.1 18.7L10.7 18.9L11.2 19.0L11.8 18.9L12.4 18.7L12.9 18.3L13.4 17.8L13.8 17.2L14.1 16.5L14.2 15.8Z" style="stroke: color-mix(in oklab, var(--hot) 100%, var(--cool))"/></svg>TOKAMAK</a>
     <nav class="secs" aria-label="Sections"><a href="../">Database</a><a href="../#desktop">Desktop</a><a class="on" href="./" aria-current="page">Design</a></nav>
+    <div class="theme" role="group" aria-label="Color scheme">
+      <button type="button" data-set="light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg>Light</button>
+      <button type="button" data-set="dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A6 6 0 0 1 6.2 2.5a6 6 0 1 0 7.3 7.3z"/></svg>Dark</button>
+    </div>
   </header>
   <main>
     <h1>Tokamak Design</h1>
@@ -290,7 +311,7 @@ tr:first-child > * { padding-top: 0; border-top: 0; }
       </div>
       <div class="row spec">
         <div class="text"><h4>Folders</h4><p>The accent color of the wallpaper with 10% black over it.</p></div>
-        <div class="plain"><picture><source media="(prefers-color-scheme: dark)" srcset="m/icons-colorful-folders-dark.webp"><img src="m/icons-colorful-folders.webp" width="440" height="212" loading="lazy" alt="Folders on four wallpapers, each in the accent color of its wallpaper"></picture></div>
+        <div class="plain"><picture><source media="(prefers-color-scheme: dark)" srcset="m/icons-colorful-folders-dark.webp?v=2"><img src="m/icons-colorful-folders.webp" width="440" height="212" loading="lazy" alt="Folders on four wallpapers, each in the accent color of its wallpaper"></picture></div>
       </div>
       <div class="row spec">
         <div class="text"><h4>Other places</h4><p>The trash is in the text color, so it changes between light and dark, with a metal base from #909c9c to #b0b8b8.</p></div>
@@ -300,6 +321,11 @@ tr:first-child > * { padding-top: 0; border-top: 0; }
   </main>
 </div>
 <script>
+const system = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (document.documentElement.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark";
+const darkSources = [...document.querySelectorAll('source[media*="prefers-color-scheme"]')];
+darkSources.forEach(s => s.dataset.media = s.media);
+
 // which subsection is on screen
 const tabs = [...document.querySelectorAll(".tabs a")];
 const mark = () => {
@@ -308,9 +334,9 @@ const mark = () => {
 };
 addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
 
-// the motion clips play while they are on screen and in the browser's color scheme; a click pauses
-const dark = matchMedia("(prefers-color-scheme: dark)"), still = matchMedia("(prefers-reduced-motion: reduce)"), clips = [...document.querySelectorAll(".clip")], shown = new Set();
-const src = c => `m/${c.dataset.clip}${dark.matches ? "-dark" : ""}.mp4`;
+// the motion clips play while they are on screen and in the page's color scheme; a click pauses
+const still = matchMedia("(prefers-reduced-motion: reduce)"), clips = [...document.querySelectorAll(".clip")], shown = new Set();
+const src = c => `m/${c.dataset.clip}${isDark() ? "-dark" : ""}.mp4`;
 const load = c => {
   let v = c.querySelector("video");
   if (v?.getAttribute("src") === src(c)) return v;
@@ -325,7 +351,20 @@ const load = c => {
 const update = c => { if (!shown.has(c)) return c.querySelector("video")?.pause(); const v = load(c); if (!still.matches && !c.paused) v.play().catch(() => {}); };
 const seen = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? shown.add(e.target) : shown.delete(e.target); update(e.target); }), { threshold: .35 });
 clips.forEach(c => seen.observe(c));
-dark.addEventListener("change", () => clips.forEach(update));
+
+// the light and dark switch: the colors follow data-theme, the images' dark sources and the clips follow here
+const setScheme = () => {
+  for (const s of darkSources) s.media = s.dataset.media.replace("(prefers-color-scheme: dark)", isDark() ? "(min-width: 0px)" : "(max-width: 0px)");
+  for (const b of document.querySelectorAll(".theme button")) b.setAttribute("aria-pressed", (b.dataset.set === "dark") === isDark());
+  clips.forEach(update);
+};
+for (const b of document.querySelectorAll(".theme button")) b.onclick = () => {
+  document.documentElement.dataset.theme = b.dataset.set;
+  try { localStorage.setItem("tokamak-theme", b.dataset.set); } catch {}
+  setScheme();
+};
+system.addEventListener("change", setScheme);
+setScheme();
 </script>
 </body>
 </html>

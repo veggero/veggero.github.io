@@ -1,12 +1,12 @@
 {
- "version": "202612210254",
- "image_date": "2026-12-21",
- "built": "2026-12-23T22:45+00:00",
- "fixes_in": 1179,
+ "version": "202612240254",
+ "image_date": "2026-12-24",
+ "built": "2026-12-25T02:26+00:00",
+ "fixes_in": 1252,
  "iso": {
-  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612210254-style.iso",
-  "size": 8483702784,
-  "sha256": "a0fef248346a4c8de12ccc76dd6cefaeb3c8a0f6af51b8b4a93e32da696894ac"
+  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612240254-style.iso",
+  "size": 8536541184,
+  "sha256": "731916013d09220645db666abe33b9cb7ddaa5ccd22bd713a4797d48e3867d8e"
  },
  "install": "curl -fsSL https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/install.sh | sh",
  "left_out": [
@@ -26,19 +26,9 @@
    "why": "kdepim-addons is not built: needs KMime and other PIM libraries, which KDE Linux does not ship"
   },
   {
-   "bug": "474862",
-   "title": "Reduce size of wallpapers by using compressed AVIF as the file format",
-   "why": "Master now ships the wallpapers as lossless JPEG XL and plans lossy conversion at build time, while the fix replaces the same images with lossy AVIF files in the repo, so keeping both installs every wallpaper twice and keeping only the fix deletes master's JXL files."
-  },
-  {
    "bug": "478188",
    "title": "Use Milou.ResultsDelegate for search results",
-   "why": "Bug 478188 replaces Kickoff's search delegate and runnerModel with Milou's ResultsView, which has no menuPath data, so the 'Category: \u2026' tooltip from bug 353998 can't be kept without dropping that earlier fix."
-  },
-  {
-   "bug": "502912",
-   "title": "Hide \"block sleep and screen locking after inactivity\" UI section when both sleep and screen locking are disabled",
-   "why": "Master moved InhibitionControl from powerdevil to plasma-workspace and deleted these files, so the fix's C++ changes have to be ported to plasma-workspace; resolving here would either drop them or bring back code master removed."
+   "why": "478188 replaces Kickoff's search delegates and RunnerModel with Milou's ResultsView, which removes the only place bug 353998's menu-category tooltip (menuPath role) can appear, and getting it back needs new Milou and Kicker code outside this conflict, so taking 478188 would drop 353998's behaviour."
   },
   {
    "bug": "513546",
@@ -46,24 +36,9 @@
    "why": "Master deleted applets/batterymonitor/plugin and moved InhibitMonitor to plasma-workspace (components/inhibition), so the fix's code has nowhere to go in powerdevil and must be applied to plasma-workspace instead."
   },
   {
-   "bug": "516010",
-   "title": "Applications and places (folders, files) mixed in \"Frequently Used\" option - improve wording in menus",
-   "why": "516010 replaces the hideable Recent Applications and Recent Files sidebar categories from 442981 with an always-shown, most-used-first Often Used Applications category, and always removes apps from History and Frequently Used, which overrides 389973's default-on checkbox."
-  },
-  {
-   "bug": "519454",
-   "title": "Application Launcher (Kickoff) text label is huge on a thick horizontal panel, and not standardized in size with any other panel widgets' labels",
-   "why": "Master moved the Kickoff/Kicker panel button and its label into plasma-workspace's shared applets/kicker/qml/CompactRepresentation.qml, so this fix's one-line font-size change has nothing to apply to in plasma-desktop and has to be retargeted to plasma-workspace."
-  },
-  {
    "bug": "522100",
    "title": "Include the ability to specify pass file location",
    "why": "plasma-pass is not built: needs QGpgmeQt6, which KDE Linux does not ship"
-  },
-  {
-   "bug": "524339",
-   "title": "The user created a desktop file for the trash and moved a file or folder to the trash, but the trash desktop icon didn't change to the trash full icon.",
-   "why": "Master deliberately deleted the desktopnotifier kded module this fix patches, so keeping the fix would mean restoring code master removed; the fix has to be redone elsewhere (e.g. plasma-desktop's folderview)."
   },
   {
    "bug": "526358",

@@ -1,12 +1,12 @@
 {
- "version": "202612260254",
- "image_date": "2026-12-26",
- "built": "2026-12-26T19:57+00:00",
- "fixes_in": 1332,
+ "version": "202612270254",
+ "image_date": "2026-12-27",
+ "built": "2026-12-27T17:51+00:00",
+ "fixes_in": 1342,
  "iso": {
-  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612260254.iso",
-  "size": 8551024640,
-  "sha256": "b7eb822d1e2baa892e136ce8cfa727969267217890b73d8a60932b927de53206"
+  "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612270254.iso",
+  "size": 8517908480,
+  "sha256": "94aeb5e218ec9f5c09f57dad61a700f55d22662d7e693d0c865bc2b7154af0cd"
  },
  "install": "curl -fsSL https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/install.sh | sh",
  "left_out": [
@@ -39,11 +39,6 @@
    "bug": "527528",
    "title": "Feature Request: Add a context menu option to synchronize calendar events in the Digital Clock widget",
    "why": "kdepim-addons is not built: needs KMime and other PIM libraries, which KDE Linux does not ship"
-  },
-  {
-   "bug": "9000015",
-   "title": "Lock screen keeps faillock's \"account is locked\" message after the lockout has run out",
-   "why": "needs a resolution (run with --resolve)"
   }
  ]
 }

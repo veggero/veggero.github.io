@@ -1,12 +1,12 @@
 {
  "version": "202612270254",
  "image_date": "2026-12-27",
- "built": "2026-12-27T17:51+00:00",
+ "built": "2026-12-28T12:59+00:00",
  "fixes_in": 1342,
  "iso": {
   "url": "https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/tokamak-kde-linux_202612270254.iso",
-  "size": 8517908480,
-  "sha256": "94aeb5e218ec9f5c09f57dad61a700f55d22662d7e693d0c865bc2b7154af0cd"
+  "size": 8586799104,
+  "sha256": "acd24db14d88531b5c8efc8baf75631edd00131dce49175aff8c1595c3fd3fb1"
  },
  "install": "curl -fsSL https://pub-839752acc89245aba416d6ab3ea4aa2d.r2.dev/install.sh | sh",
  "left_out": [

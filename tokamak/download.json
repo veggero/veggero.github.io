@@ -5,8 +5,8 @@
  "fixes_in": 1446,
  "iso": {
   "url": "https://download.tokam.ac/tokamak-kde-linux_202612310254.iso",
-  "size": 8663427072,
-  "sha256": "14fa20f03b36bb14f97e643e2587bf11d55fd4e14a6319e26affb2bec6420eb7"
+  "size": 8663414784,
+  "sha256": "4b7039d59e35eb8c359f2027f3ed708c050f1934d04fb914da1dedcd5e0dde18"
  },
  "install": "curl -fsSL https://download.tokam.ac/install.sh | sh",
  "left_out": [
